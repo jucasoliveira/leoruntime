@@ -1,7 +1,9 @@
 import sys
 from pathlib import Path
+
 import pyarrow.csv as pv
 import pyarrow.parquet as pq
+
 from leoruntime.paths import ESA_PREP, PARQUET
 
 
@@ -17,7 +19,8 @@ def csv_to_parquet(src: Path, dst: Path) -> int:
 
 
 def main():
-    # e.g.  uv run python -m leoruntime.data.convert ESA-Mission1-semi-supervised/3_months.train.csv M1_3_months.train.parquet
+    # e.g.  uv run python -m leoruntime.data.convert \
+    #           ESA-Mission1-semi-supervised/3_months.train.csv M1_3_months.train.parquet
     src, name = sys.argv[1], sys.argv[2]
     n = csv_to_parquet(ESA_PREP / src, PARQUET / name)
     print(f"{name}: {n} rows")
